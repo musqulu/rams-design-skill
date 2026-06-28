@@ -1,19 +1,19 @@
-# Rams Taste Skill
+# Ramz design skill
 
 A Hermes-native design-analysis skill inspired by Dieter Rams' design philosophy.
 
-Repo: https://github.com/musqulu/rams-design-skill
+Repo: https://github.com/musqulu/ramz-design-skill
 
 ## What it is
 
-`rams-taste` works almost exactly like the Hermes `taste` skill: it analyzes a website, app, screenshot, or product surface, extracts concrete design DNA, and turns it into guidance an AI agent can reuse.
+It analyzes a website, app, screenshot, or product surface, extracts concrete design DNA, and turns it into guidance an AI agent can reuse.
 
-The only difference is the extra final lens: after the Taste-style extraction, it adds Rams-inspired checks for usefulness, understandability, unobtrusiveness, honesty, longevity, detail quality, resource responsibility, and reduction.
+After the style extraction, it adds Rams-inspired checks for usefulness, understandability, unobtrusiveness, honesty, longevity, detail quality, resource responsibility, and reduction.
 
 So the flow is:
 
 ```text
-Taste-style evidence capture
+Style evidence capture
 → exact design tokens
 → system patterns
 → Taste DNA principles
@@ -31,7 +31,7 @@ When you ask Hermes to run this skill on a URL or product surface, the agent sho
 2. Capture visual evidence with browser/screenshot tools.
 3. Extract DOM/CSS evidence: colors, typography, spacing, radii, shadows, layout, density, components, copy, and states.
 4. Build a **Design Map** with exact values.
-5. Derive **Taste DNA**: concrete design principles with trigger, decision, reason, evidence, and trade-off.
+5. Derive **Design DNA**: concrete design principles with trigger, decision, reason, evidence, and trade-off.
 6. Run a **Rams-inspired lens** over the same evidence:
    - Is it useful?
    - Is it understandable?
