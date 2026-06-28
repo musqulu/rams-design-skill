@@ -8,7 +8,7 @@ A dashboard card that shows "AI Confidence: 97%" for an automatically classified
 
 ## One-line verdict
 
-The card fails Rams' honesty principle because it uses visual confidence and fake precision without showing evidence, source, or uncertainty.
+The card fails the Rams-inspired honesty lens because it uses visual confidence and fake precision without showing evidence, source, or uncertainty.
 
 ## Highest-impact changes
 

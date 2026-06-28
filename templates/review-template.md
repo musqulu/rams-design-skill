@@ -1,7 +1,7 @@
-# Rams Design Review Template
+# Rams-Inspired Taste Review Template
 
 ```markdown
-# Rams Design Review: <artifact>
+# Rams-Inspired Taste Review: <artifact>
 
 ## One-line verdict
 

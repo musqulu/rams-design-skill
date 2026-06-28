@@ -1,235 +1,320 @@
 ---
-name: rams-design
-description: Use Dieter Rams' ten principles of good design as an anti-slop design review, product critique, and implementation guardrail for AI-built interfaces and physical/digital product concepts.
-version: 1.0.0
+name: rams-taste
+description: Hermes-native website/product design DNA extractor inspired by Dieter Rams: runs the same evidence-first workflow as the Taste skill, then adds a Rams-inspired restraint/usefulness/honesty lens to the final design guidance.
+version: 1.1.0
 author: Konrad Galan + Hermes Agent
 license: MIT
 platforms: [macos, linux, windows]
 metadata:
   hermes:
-    tags: [design, critique, dieter-rams, product-design, design-review, anti-slop]
+    tags: [design, taste, visual-analysis, design-tokens, dieter-rams-inspired, browser, website-analysis]
     related_skills: [taste, design-md, claude-design, popular-web-designs]
 ---
 
-# Rams Design — Ten Principles Design Review Skill
+# Rams Taste — Hermes-Native Design DNA Extractor with a Rams-Inspired Lens
 
 ## Overview
 
-This skill turns Dieter Rams' ten principles of good design into a practical review and generation workflow for AI agents. Use it when a product, UI, concept, landing page, object, or workflow needs stronger design judgment than generic "make it clean and modern" prompting.
+This skill works like the Hermes `taste` skill: it reverse-engineers a website, app, screenshot, or product surface into practical design guidance using evidence from screenshots, DOM/CSS, layout, copy, interaction states, and product context.
 
-The skill is intentionally structured like a shareable AI skill repo: one `SKILL.md`, small reference files, export templates, examples, and verification steps. It is compatible with Hermes Agent and can also be adapted for Claude Code, Cursor, Windsurf, GitHub Copilot, Gemini/Antigravity, and other agent tools.
+The difference is the final judgment layer. After extracting the same kind of **Design Map** and **Taste DNA**, this skill adds a **Rams-inspired lens**: usefulness, understandability, unobtrusiveness, honesty, longevity, detail quality, environmental/resource responsibility, and reduction.
 
-## Source Philosophy
+Use it when you want the output to feel like `taste`, but with stronger restraint and product-design judgment.
 
-Dieter Rams' classic formulation is often summarized as **ten principles of good design**:
+This is **inspired by Dieter Rams' design philosophy**, not an official Dieter Rams project and not a claim to reproduce his work exactly. The principles are used as practical critique prompts for Hermes Agent and other AI coding agents.
 
-1. Good design is innovative.
-2. Good design makes a product useful.
-3. Good design is aesthetic.
-4. Good design makes a product understandable.
-5. Good design is unobtrusive.
-6. Good design is honest.
-7. Good design is long-lasting.
-8. Good design is thorough down to the last detail.
-9. Good design is environmentally friendly.
-10. Good design is as little design as possible.
+## Relationship to Taste
 
-This skill does not treat the principles as museum quotes. It turns them into testable product questions, evidence requirements, and implementation constraints.
+Use `taste` when the main task is: "What makes this reference site feel the way it does, and how do I port that aesthetic?"
+
+Use `rams-taste` when the main task is: "Extract the same concrete design DNA, but also tell me what should be removed, clarified, made more honest, or made more useful."
+
+The workflow intentionally mirrors the Taste skill:
+
+1. Capture visual and DOM evidence.
+2. Measure concrete tokens.
+3. Identify system patterns.
+4. Write opinionated taste principles.
+5. Export reusable guidance.
+6. Run anti-slop checks.
+
+Then it adds one extra pass:
+
+7. Run a Rams-inspired design-quality lens and turn it into removal/restraint/usefulness directives.
 
 ## When to Use
 
-Use this skill when the user asks to:
+Use this skill when the user asks Hermes to:
 
-- review a UI, product, website, prototype, app, or physical/digital concept through Dieter Rams' design philosophy
-- create a design critique with clear recommendations
-- improve a screen or feature without adding decorative noise
-- decide what to remove from an interface
-- write design guardrails for a repo, agent, product team, or design system
-- generate a `DESIGN.md`, `CLAUDE.md`, Cursor rule, Windsurf rule, Copilot instruction, or Gemini/Antigravity guidance based on Rams' principles
-- run an anti-slop design pass before shipping
+- analyze a website's design with a Rams-inspired design lens
+- run `taste`, but with stronger product-design restraint
+- extract design tokens and design DNA from a URL, then critique usefulness/honesty/clarity
+- review a landing page, app, dashboard, or product concept through a Rams-inspired philosophy
+- decide what to remove from a UI
+- create design guidance for an AI coding agent
+- produce or update `DESIGN.md`, README design notes, `CLAUDE.md`, `GEMINI.md`, Cursor/Windsurf rules, or Copilot instructions
+- build something in the style of a reference site, but less noisy and more product-focused
 
-Do **not** use this skill as a generic aesthetic moodboard. Rams' philosophy is about usefulness, restraint, honesty, durability, and detail—not just visual minimalism.
+Do **not** use this skill for generic design commentary, business scraping, or content summarization.
 
 ## Core Rule
 
-Every recommendation must connect:
+Every claim must connect:
 
 ```text
-Principle → Observable evidence → User/product consequence → Concrete change
+Observed evidence → Design decision → User/product consequence → Concrete guidance
 ```
 
-Avoid vague praise or critique. Do not say "clean", "modern", "elegant", "intuitive", "polished", or "minimalist" unless you define the exact visible/product behavior behind the word.
+For Rams-inspired critique, every recommendation must connect:
+
+```text
+Principle lens → Observable evidence → Risk → Change
+```
+
+Avoid vague design adjectives like "clean", "modern", "sleek", "intuitive", "polished", "elegant", and "minimalist" unless they are quoted as generic language to avoid or immediately grounded in exact evidence.
+
+## Hermes Tool Mapping
+
+Use the same Hermes-native tool approach as `taste`:
+
+| Task | Hermes tool |
+|---|---|
+| Open a URL | `browser_navigate(url)` |
+| Inspect page structure | `browser_snapshot(full=true)` |
+| Capture visual evidence | `browser_vision(question=...)` |
+| Extract computed styles / DOM signals | `browser_console(expression=<JS>)` |
+| Inspect imagery | `browser_get_images()` |
+| Write reports / exports | `write_file`, `patch`, `read_file` |
+| Validate output | `terminal` for grep/json/lint/build commands |
+
+If the page is blocked by login/CAPTCHA/bot protection, say so and ask for screenshots or another accessible page.
 
 ## Workflow
 
-### Phase 0 — Scope the review
+### Phase 0 — Parse task, URL, and output target
 
-Identify the object being reviewed:
+1. Extract URL or artifact. Accept a live URL, screenshot, repo path, local app, or concept brief.
+2. If a URL is provided, normalize it with `https://` if needed and derive `{domain}`.
+3. Determine output folder. If in a repo, default to the current repo. If unclear, choose a safe generated output and state it.
+4. Determine export target. Default to:
+   - `{domain}-rams-taste.md`
+   - `{domain}-rams-taste.json`
+   - optionally `DESIGN.md` or `DESIGN-{domain}.md` if repo guidance is requested
+5. Default crawl scope is one page. Inspect 2–3 same-domain pages only if the user asks for broader brand/product analysis.
 
-- Live URL, screenshot, repo, local app, design description, feature idea, or physical object concept
-- Target user and context of use
-- Primary job-to-be-done
-- Constraints: business goal, implementation stack, timeline, brand requirements, accessibility, environmental constraints
+### Phase 1 — Capture evidence with Hermes browser tools
 
-If the artifact is visible, inspect it with available tools. If not, review the provided description and state assumptions explicitly.
+For live URLs:
 
-### Phase 1 — Capture evidence
+1. Navigate:
 
-For a website or app:
+   ```text
+   browser_navigate(url=<resolved URL>)
+   ```
 
-1. Navigate to the URL or run the local app if needed.
-2. Capture screenshot/visual evidence.
-3. Extract or inspect layout, typography, colors, density, navigation, content hierarchy, interaction states, and copy.
-4. Note what the interface asks the user to understand, decide, or do.
+2. Snapshot accessibility tree:
 
-For a repo:
+   ```text
+   browser_snapshot(full=true)
+   ```
 
-1. Inspect design files, README, CSS/theme tokens, component files, and existing `DESIGN.md`/agent guidance.
-2. Run the app or tests if changes are requested.
-3. Review real screens, not only component names.
+   Use it to detect wrong page, login wall, loading skeleton, CAPTCHA, or unhydrated content.
 
-For a concept:
+3. Capture visual evidence:
 
-1. Identify user need, context, physical/digital constraints, lifecycle, failure modes, and what must remain obvious.
-2. Separate product value from presentation.
+   ```text
+   browser_vision(question="Describe the visible design system: colors, typography, spacing, layout, density, borders, radii, shadows, imagery, hierarchy, interaction affordances, and any signs of product restraint or noise. Be concrete.")
+   ```
 
-### Phase 2 — Run the Ten Principles Review
+4. Extract computed DOM data using `browser_console(expression=...)`. Gather:
+   - colors: backgrounds, text, borders, accents
+   - type: families, sizes, weights, line heights, letter spacing
+   - spacing: container widths, section gaps, card padding, density
+   - shape/elevation: radii, border widths/colors, shadows
+   - components: nav, buttons, inputs, cards, tables, modals
+   - states: hover/focus/disabled/error/loading if observable
+   - copy/product signals: claims, caveats, pricing, uncertainty, source labels
 
-Use `references/ten-principles.md` as the scorecard. For each principle, produce:
+5. Use `browser_get_images()` if imagery or product photography affects the design language.
 
-- **Score:** `Strong`, `Adequate`, `Weak`, or `Unknown`
-- **Evidence:** what you observed
-- **Risk:** what breaks for the user/product if this stays as-is
-- **Change:** one concrete action
+For repos or local apps, inspect files and run the app if needed. Review real screens, not only component names.
 
-Do not force every principle to have equal weight. Some artifacts will hinge on usefulness and understandability; others on honesty, durability, or environmental impact.
+### Phase 2 — Design Map, same as Taste
 
-### Phase 3 — Synthesize into design direction
+Produce exact observed values:
 
-Convert the review into 3–5 directives:
+1. Page background and surface colors
+2. Primary, secondary, muted, and inverse text colors
+3. Accent colors and where they appear
+4. Link and CTA treatments
+5. Font families and fallback stacks
+6. Type scale and line-height rhythm
+7. Font weights and letter spacing
+8. Container widths and grid structure
+9. Section spacing and vertical rhythm
+10. Component padding and density
+11. Border style, color, and width
+12. Border radius scale
+13. Shadow/elevation vocabulary
+14. Navigation structure
+15. Imagery style and placement
+16. Motion/transition hints
+17. Responsive/layout assumptions
+18. Copy tone and product claims
+19. Edge states if visible
+20. Anything unusual that creates recognizable taste
+
+Each point should include a value (`#hex`, `px`, `rem`, ratio, exact font name) or an explicit caveat.
+
+### Phase 3 — Pattern, same as Taste
+
+Turn measurements into 5–8 system patterns:
+
+- Pattern name
+- Evidence from Design Map
+- Product/design goal served
+- What a generic implementation would have done instead
+
+### Phase 4 — Taste DNA, same as Taste
+
+Create 3–4 principles. Each principle must include:
+
+- **Principle** — short name
+- **Trigger** — when an AI/designer should apply it
+- **Decision** — imperative, concrete action
+- **Reason** — why it works for this design
+- **Evidence** — measured values / screenshot observations / DOM data
+- **Trade-off / restraint** — what the design refuses to do
+
+At least one principle must be explicitly a restraint principle.
+
+### Phase 5 — Rams-Inspired Lens
+
+Run the extracted design through `references/ten-principles.md`, but treat it as a compact lens rather than a separate essay.
+
+For each relevant lens, write:
 
 ```text
-When [trigger/context], do [specific design action], because [principle + user consequence].
+Lens: usefulness | understandability | unobtrusiveness | honesty | longevity | thoroughness | environmental/resource responsibility | reduction
+Evidence: <observed fact>
+Risk: <what breaks or becomes noisy>
+Change: <specific action>
 ```
 
-At least one directive must be a restraint directive: what not to add, decorate, animate, emphasize, or expose.
+You do not need to write a full page for all ten principles unless the user asks. Prioritize the 3–5 lenses that most improve the artifact.
 
-### Phase 4 — Produce outputs
+Always include:
 
-Default Markdown output:
+- one **usefulness** or **understandability** directive
+- one **honesty** directive if the product makes claims, shows AI output, prices, ratings, confidence, or recommendations
+- one **removal/reduction** directive
 
-```markdown
-# Rams Design Review: <artifact>
+### Phase 6 — Final package
 
-## One-line verdict
+Create both:
 
-## Highest-impact changes
+1. A valid JSON object with:
+   - `source`
+   - `analyzedAt`
+   - `pagesAnalyzed`
+   - `tokens`
+   - `patterns`
+   - `tastePrinciples`
+   - `ramsInspiredLens`
+   - `antiPatterns`
+   - `implementationNotes`
+2. A Markdown report with:
+   - `## Design Map`
+   - `## Taste DNA`
+   - `## Rams-Inspired Lens`
+   - `## What to Remove`
+   - `## Anti-patterns`
+   - `## Implementation Notes for Hermes`
 
-## Ten Principles Scorecard
+Default filenames:
 
-## Design Directives
+- `{domain}-rams-taste.md`
+- `{domain}-rams-taste.json`
 
-## What to remove
+If writing repo guidance, prefer:
 
-## Implementation notes
-```
+- `docs/taste/{source-domain}-rams-taste.md`
+- `docs/taste/{source-domain}-rams-taste.json`
+- `DESIGN.md` or `DESIGN-{source-domain}.md`
 
-If creating reusable repo guidance, write one or more of:
+Do not overwrite an existing `DESIGN.md` unless the user asks. Prefer a named variant and offer to merge.
 
-- `DESIGN.md` — product design principles and implementation guardrails
-- `.cursor/rules/rams-design.mdc` — Cursor rule
-- `.windsurf/rules/rams-design.md` — Windsurf rule
-- `.github/copilot-instructions.md` — Copilot guidance
-- `CLAUDE.md` — Claude Code guidance
-- `GEMINI.md` — Gemini/Antigravity guidance
+### Phase 7 — Export targets
 
-Use `references/export-formats.md` for export templates.
+Use `references/export-formats.md` for templates. Hermes-preferred targets:
 
-### Phase 5 — Anti-slop audit
+- **DESIGN.md** — concise source-of-truth design guidance
+- **README design notes** — project-facing summary
+- **Claude Code** — append `## Rams-Inspired Design Taste` to `CLAUDE.md`
+- **Cursor** — `.cursor/rules/rams-taste.mdc`
+- **Windsurf** — `.windsurf/rules/rams-taste.md`
+- **GitHub Copilot** — `.github/copilot-instructions.md`
+- **Gemini/Antigravity** — append to `GEMINI.md`
 
-Before finalizing, search the output for vague design language:
+### Phase 8 — Anti-slop audit
+
+Run a real grep, not mental review:
 
 ```bash
 grep -inE 'clean|modern|sleek|visually appealing|user-friendly|intuitive|seamless|\belegant\b|minimalist|polished|refined' <output>.md || true
 ```
 
-Rewrite any positive design claim that is not backed by concrete evidence.
+If hits are positive descriptors, rewrite them with concrete evidence. If they appear as quoted generic language to avoid, they are allowed.
 
-### Phase 6 — Final response
+Validate JSON:
 
-Keep the user-facing summary short:
+```bash
+python3 -m json.tool <output>.json > /dev/null
+```
+
+If writing `DESIGN.md`, lint it when possible:
+
+```bash
+npx -y @google/design.md lint DESIGN.md
+```
+
+### Phase 9 — Final response
+
+Keep final response short and grounded:
 
 ```text
 Done.
 Wrote:
-- <file paths or repo URL>
+- /absolute/path/<domain>-rams-taste.md
+- /absolute/path/<domain>-rams-taste.json
 
-Strongest Rams issue: <principle>
-→ <one concrete recommendation>
+Strongest Rams-inspired finding: <lens>
+→ <one concrete sentence>
 
 Checks:
-- anti-slop grep passed / only quoted foil hits remain
-- repo pushed / local only
+- JSON valid
+- anti-slop grep passed / only allowed foil hits remain
+- optional DESIGN.md lint result
 ```
-
-## Review Heuristics
-
-### Innovation
-
-Innovation is not novelty for novelty's sake. Ask whether the design uses current technology or interaction patterns to make the product more useful, understandable, durable, or efficient.
-
-### Usefulness
-
-A useful product removes obstacles from the user's real job. Measure usefulness by task clarity, information availability, affordance quality, speed, error prevention, and fit to context.
-
-### Aesthetic quality
-
-Aesthetic quality is not decoration. In Rams' philosophy, the object must be coherent enough to be used repeatedly without irritation. Look for proportion, rhythm, alignment, material honesty, and calm hierarchy.
-
-### Understandability
-
-The product should explain itself through structure. Labels, affordances, hierarchy, and feedback should reduce the need for instruction.
-
-### Unobtrusiveness
-
-The design should not dominate the user's life or task. Remove self-advertising UI, excessive motion, unnecessary chrome, and ornamental claims.
-
-### Honesty
-
-Do not exaggerate capability, hide limitations, disguise ads as content, fake precision, or use visual weight to imply certainty that the product does not have.
-
-### Longevity
-
-Prefer durable patterns, stable tokens, maintainable components, and copy that will age well. Avoid trend-driven effects unless they directly serve comprehension or usefulness.
-
-### Thoroughness
-
-Check edge states, empty states, loading states, error states, keyboard/focus states, responsive behavior, copy consistency, and details that affect trust.
-
-### Environmental responsibility
-
-For software, include performance, device longevity, battery/network cost, data minimization, and whether the product encourages wasteful behavior. For physical products, include material, repairability, packaging, and lifecycle.
-
-### As little design as possible
-
-Remove anything that does not clarify, enable, protect, or honestly express the product. This is not austerity—it is prioritization.
 
 ## Common Pitfalls
 
-1. **Confusing Rams with generic minimalism.** Less is only better when it preserves or improves usefulness.
-2. **Praising aesthetics without utility.** A visually controlled object that fails the job is not good design.
-3. **Adding principles as copy, not constraints.** The output must change decisions.
-4. **Ignoring digital environmental impact.** Heavy animation, oversized assets, needless data collection, and slow pages matter.
-5. **Forgetting honesty.** Design must not overpromise, fake certainty, or hide trade-offs.
-6. **Skipping detail states.** Rams' "thorough" principle is where many AI-generated interfaces fail.
+1. **Making this only a Rams checklist.** It should first work like Taste: capture, measure, pattern, principles, export.
+2. **Confusing Rams-inspired restraint with empty minimalism.** Reduction is only good when it improves usefulness, clarity, honesty, or durability.
+3. **Producing vibes instead of evidence.** If the sentence could be written without seeing the artifact, rewrite it.
+4. **Copying a reference instead of translating it.** Port the decision logic, not brand identity.
+5. **Ignoring honesty.** Claims, AI output, recommendations, pricing, and confidence need caveats and source visibility.
+6. **Skipping edge states.** Thoroughness is where AI-generated interfaces often fail.
+7. **Forgetting environmental/resource cost.** For software, page weight, battery, network, performance, and data collection are design issues.
 
 ## Verification Checklist
 
 - [ ] Artifact/context identified
-- [ ] Evidence gathered or assumptions stated
-- [ ] All ten principles considered
-- [ ] Highest-impact changes prioritized
-- [ ] At least one removal/restraint recommendation included
-- [ ] Vague design language removed or grounded in evidence
-- [ ] Export files written when requested
-- [ ] Repo/app checks run if implementation files changed
+- [ ] Page/screenshot/repo evidence captured or limitations stated
+- [ ] Design Map includes exact values
+- [ ] Taste DNA includes Trigger → Decision → Reason → Evidence → Trade-off
+- [ ] Rams-inspired lens adds usefulness/honesty/reduction guidance
+- [ ] JSON written and validated when requested
+- [ ] Markdown anti-slop grep passed or only allowed foil hits remain
+- [ ] Export target written if requested
+- [ ] If repo UI changed, build/test/browser-check completed

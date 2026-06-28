@@ -19,13 +19,13 @@ Keep exports short enough that agents will actually follow them.
 
 ```markdown
 ---
-title: <Product> Rams Design Direction
+title: <Product> Rams-Inspired Taste Direction
 description: Dieter Rams-inspired product and interface guardrails for <product>.
 source: <artifact/url/brief>
 updated: YYYY-MM-DD
 ---
 
-# <Product> Rams Design Direction
+# <Product> Rams-Inspired Taste Direction
 
 ## Design stance
 
@@ -63,9 +63,9 @@ updated: YYYY-MM-DD
 Append this section rather than overwriting existing guidance.
 
 ```markdown
-## Rams Design Guardrails
+## Rams-Inspired Taste Guardrails
 
-Use Dieter Rams' ten principles as a product-design gate before changing UI.
+Use a Dieter Rams-inspired lens as a product-design gate before changing UI.
 
 Directives:
 - <directive>
@@ -88,7 +88,7 @@ globs: ["src/**/*.tsx", "src/**/*.css", "src/**/*.vue", "src/**/*.svelte", "app/
 alwaysApply: false
 ---
 
-# Rams Design Guardrails
+# Rams-Inspired Taste Guardrails
 
 Before changing UI, apply the ten principles as checks: innovative only if useful, useful before decorative, understandable through structure, unobtrusive by default, honest about limits, long-lasting over trendy, thorough in edge states, environmentally responsible in performance/data use, and as little design as possible.
 
@@ -134,9 +134,9 @@ Directives:
 ## GitHub Copilot — .github/copilot-instructions.md
 
 ```markdown
-## Rams Design Guardrails
+## Rams-Inspired Taste Guardrails
 
-Use Dieter Rams' ten principles to evaluate UI/product changes. Favor usefulness, understandability, restraint, honesty, durable patterns, detailed edge states, and low resource cost.
+Use a Dieter Rams-inspired lens to evaluate UI/product changes. Favor usefulness, understandability, restraint, honesty, durable patterns, detailed edge states, and low resource cost.
 
 Project directives:
 - <directive>
@@ -151,9 +151,9 @@ Do not add decorative UI, trend effects, fake certainty, or extra controls unles
 ## Gemini / Antigravity — GEMINI.md
 
 ```markdown
-## Rams Design Guardrails
+## Rams-Inspired Taste Guardrails
 
-When implementing product/UI work, apply Dieter Rams' ten principles. Make the product useful and understandable first; keep the interface unobtrusive; represent limits honestly; prefer durable components; handle detail states; reduce resource and attention waste; remove anything that does not clarify or enable the user's task.
+When implementing product/UI work, apply a Dieter Rams-inspired lens. Make the product useful and understandable first; keep the interface unobtrusive; represent limits honestly; prefer durable components; handle detail states; reduce resource and attention waste; remove anything that does not clarify or enable the user's task.
 
 Directives:
 - <directive>

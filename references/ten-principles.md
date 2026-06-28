@@ -1,6 +1,6 @@
-# Dieter Rams' Ten Principles — Agent Scorecard
+# Rams-Inspired Ten-Principle Lens — Agent Scorecard
 
-Use this reference as a practical scorecard. Do not quote the principles as decoration; use them to make decisions.
+Use this reference as a practical scorecard inspired by Dieter Rams' design philosophy. Do not quote the principles as decoration; use them to make decisions.
 
 ## Scoring scale
 
