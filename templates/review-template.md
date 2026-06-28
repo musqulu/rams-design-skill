@@ -1,7 +1,7 @@
-# Rams-Inspired Taste Review Template
+# Ramz Review Template
 
 ```markdown
-# Rams-Inspired Taste Review: <artifact>
+# Ramz Review: <artifact>
 
 ## One-line verdict
 

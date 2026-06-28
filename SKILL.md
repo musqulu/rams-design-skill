@@ -1,55 +1,45 @@
 ---
-name: rams-taste
-description: Hermes-native website/product design DNA extractor inspired by Dieter Rams: runs the same evidence-first workflow as the Taste skill, then adds a Rams-inspired restraint/usefulness/honesty lens to the final design guidance.
+name: ramz
+description: Hermes-native website/product design DNA extractor: captures visual and DOM evidence, maps exact design tokens, derives reusable design principles, and applies a Ramz lens inspired by Dieter Rams for usefulness, honesty, restraint, and reduction.
 version: 1.1.0
 author: Konrad Galan + Hermes Agent
 license: MIT
 platforms: [macos, linux, windows]
 metadata:
   hermes:
-    tags: [design, taste, visual-analysis, design-tokens, dieter-rams-inspired, browser, website-analysis]
-    related_skills: [taste, design-md, claude-design, popular-web-designs]
+    tags: [design, ramz, visual-analysis, design-tokens, dieter-rams-inspired, browser, website-analysis]
+    related_skills: [design-md, claude-design, popular-web-designs]
 ---
 
-# Rams Taste — Hermes-Native Design DNA Extractor with a Rams-Inspired Lens
+# Ramz — Hermes-Native Design DNA Extractor
 
 ## Overview
 
-This skill works like the Hermes `taste` skill: it reverse-engineers a website, app, screenshot, or product surface into practical design guidance using evidence from screenshots, DOM/CSS, layout, copy, interaction states, and product context.
+`ramz` reverse-engineers a website, app, screenshot, repo, or product concept into practical design guidance using evidence from screenshots, DOM/CSS, layout, copy, interaction states, and product context.
 
-The difference is the final judgment layer. After extracting the same kind of **Design Map** and **Taste DNA**, this skill adds a **Rams-inspired lens**: usefulness, understandability, unobtrusiveness, honesty, longevity, detail quality, environmental/resource responsibility, and reduction.
+The skill first captures what is actually present: exact colors, typography, spacing, layout, density, copy, components, states, and implementation signals. It then turns those observations into a **Design Map**, reusable **Design DNA**, and a **Ramz lens**: usefulness, understandability, unobtrusiveness, honesty, longevity, detail quality, environmental/resource responsibility, and reduction.
 
-Use it when you want the output to feel like `taste`, but with stronger restraint and product-design judgment.
+Use it when the user wants concrete design guidance that says what to keep, what to clarify, what to make more honest, and what to remove.
 
 This is **inspired by Dieter Rams' design philosophy**, not an official Dieter Rams project and not a claim to reproduce his work exactly. The principles are used as practical critique prompts for Hermes Agent and other AI coding agents.
 
-## Relationship to Taste
+## How Ramz Works
 
-Use `taste` when the main task is: "What makes this reference site feel the way it does, and how do I port that aesthetic?"
-
-Use `rams-taste` when the main task is: "Extract the same concrete design DNA, but also tell me what should be removed, clarified, made more honest, or made more useful."
-
-The workflow intentionally mirrors the Taste skill:
-
-1. Capture visual and DOM evidence.
-2. Measure concrete tokens.
-3. Identify system patterns.
-4. Write opinionated taste principles.
-5. Export reusable guidance.
-6. Run anti-slop checks.
-
-Then it adds one extra pass:
-
-7. Run a Rams-inspired design-quality lens and turn it into removal/restraint/usefulness directives.
+1. Capture visual and DOM evidence from the real artifact.
+2. Measure concrete tokens instead of guessing from vibes.
+3. Identify repeated system patterns.
+4. Write design principles with trigger, decision, reason, evidence, and trade-off.
+5. Apply the Ramz lens to find usefulness, honesty, restraint, detail, and reduction opportunities.
+6. Export reusable guidance for humans and AI coding agents.
+7. Run anti-slop checks so the final output avoids vague design adjectives without evidence.
 
 ## When to Use
 
 Use this skill when the user asks Hermes to:
 
-- analyze a website's design with a Rams-inspired design lens
-- run `taste`, but with stronger product-design restraint
+- analyze a website's design with a Ramz design lens
 - extract design tokens and design DNA from a URL, then critique usefulness/honesty/clarity
-- review a landing page, app, dashboard, or product concept through a Rams-inspired philosophy
+- review a landing page, app, dashboard, or product concept through a Ramz philosophy
 - decide what to remove from a UI
 - create design guidance for an AI coding agent
 - produce or update `DESIGN.md`, README design notes, `CLAUDE.md`, `GEMINI.md`, Cursor/Windsurf rules, or Copilot instructions
@@ -65,7 +55,7 @@ Every claim must connect:
 Observed evidence → Design decision → User/product consequence → Concrete guidance
 ```
 
-For Rams-inspired critique, every recommendation must connect:
+For Ramz critique, every recommendation must connect:
 
 ```text
 Principle lens → Observable evidence → Risk → Change
@@ -75,7 +65,7 @@ Avoid vague design adjectives like "clean", "modern", "sleek", "intuitive", "pol
 
 ## Hermes Tool Mapping
 
-Use the same Hermes-native tool approach as `taste`:
+Use this Hermes-native tool approach:
 
 | Task | Hermes tool |
 |---|---|
@@ -97,8 +87,8 @@ If the page is blocked by login/CAPTCHA/bot protection, say so and ask for scree
 2. If a URL is provided, normalize it with `https://` if needed and derive `{domain}`.
 3. Determine output folder. If in a repo, default to the current repo. If unclear, choose a safe generated output and state it.
 4. Determine export target. Default to:
-   - `{domain}-rams-taste.md`
-   - `{domain}-rams-taste.json`
+   - `{domain}-ramz.md`
+   - `{domain}-ramz.json`
    - optionally `DESIGN.md` or `DESIGN-{domain}.md` if repo guidance is requested
 5. Default crawl scope is one page. Inspect 2–3 same-domain pages only if the user asks for broader brand/product analysis.
 
@@ -139,7 +129,7 @@ For live URLs:
 
 For repos or local apps, inspect files and run the app if needed. Review real screens, not only component names.
 
-### Phase 2 — Design Map, same as Taste
+### Phase 2 — Design Map
 
 Produce exact observed values:
 
@@ -162,11 +152,11 @@ Produce exact observed values:
 17. Responsive/layout assumptions
 18. Copy tone and product claims
 19. Edge states if visible
-20. Anything unusual that creates recognizable taste
+20. Anything unusual that creates recognizable design character
 
 Each point should include a value (`#hex`, `px`, `rem`, ratio, exact font name) or an explicit caveat.
 
-### Phase 3 — Pattern, same as Taste
+### Phase 3 — Pattern extraction
 
 Turn measurements into 5–8 system patterns:
 
@@ -175,7 +165,7 @@ Turn measurements into 5–8 system patterns:
 - Product/design goal served
 - What a generic implementation would have done instead
 
-### Phase 4 — Taste DNA, same as Taste
+### Phase 4 — Design DNA
 
 Create 3–4 principles. Each principle must include:
 
@@ -188,7 +178,7 @@ Create 3–4 principles. Each principle must include:
 
 At least one principle must be explicitly a restraint principle.
 
-### Phase 5 — Rams-Inspired Lens
+### Phase 5 — Ramz Lens
 
 Run the extracted design through `references/ten-principles.md`, but treat it as a compact lens rather than a separate essay.
 
@@ -219,27 +209,27 @@ Create both:
    - `pagesAnalyzed`
    - `tokens`
    - `patterns`
-   - `tastePrinciples`
-   - `ramsInspiredLens`
+   - `designPrinciples`
+   - `ramzLens`
    - `antiPatterns`
    - `implementationNotes`
 2. A Markdown report with:
    - `## Design Map`
-   - `## Taste DNA`
-   - `## Rams-Inspired Lens`
+   - `## Design DNA`
+   - `## Ramz Lens`
    - `## What to Remove`
    - `## Anti-patterns`
    - `## Implementation Notes for Hermes`
 
 Default filenames:
 
-- `{domain}-rams-taste.md`
-- `{domain}-rams-taste.json`
+- `{domain}-ramz.md`
+- `{domain}-ramz.json`
 
 If writing repo guidance, prefer:
 
-- `docs/taste/{source-domain}-rams-taste.md`
-- `docs/taste/{source-domain}-rams-taste.json`
+- `docs/design/{source-domain}-ramz.md`
+- `docs/design/{source-domain}-ramz.json`
 - `DESIGN.md` or `DESIGN-{source-domain}.md`
 
 Do not overwrite an existing `DESIGN.md` unless the user asks. Prefer a named variant and offer to merge.
@@ -250,9 +240,9 @@ Use `references/export-formats.md` for templates. Hermes-preferred targets:
 
 - **DESIGN.md** — concise source-of-truth design guidance
 - **README design notes** — project-facing summary
-- **Claude Code** — append `## Rams-Inspired Design Taste` to `CLAUDE.md`
-- **Cursor** — `.cursor/rules/rams-taste.mdc`
-- **Windsurf** — `.windsurf/rules/rams-taste.md`
+- **Claude Code** — append `## Ramz Design Guidance` to `CLAUDE.md`
+- **Cursor** — `.cursor/rules/ramz.mdc`
+- **Windsurf** — `.windsurf/rules/ramz.md`
 - **GitHub Copilot** — `.github/copilot-instructions.md`
 - **Gemini/Antigravity** — append to `GEMINI.md`
 
@@ -285,10 +275,10 @@ Keep final response short and grounded:
 ```text
 Done.
 Wrote:
-- /absolute/path/<domain>-rams-taste.md
-- /absolute/path/<domain>-rams-taste.json
+- <domain>-ramz.md
+- <domain>-ramz.json
 
-Strongest Rams-inspired finding: <lens>
+Strongest Ramz finding: <lens>
 → <one concrete sentence>
 
 Checks:
@@ -299,8 +289,8 @@ Checks:
 
 ## Common Pitfalls
 
-1. **Making this only a Rams checklist.** It should first work like Taste: capture, measure, pattern, principles, export.
-2. **Confusing Rams-inspired restraint with empty minimalism.** Reduction is only good when it improves usefulness, clarity, honesty, or durability.
+1. **Making this only a Ramz checklist.** It should first capture evidence, measure tokens, identify patterns, write principles, then export guidance.
+2. **Confusing Ramz restraint with empty minimalism.** Reduction is only good when it improves usefulness, clarity, honesty, or durability.
 3. **Producing vibes instead of evidence.** If the sentence could be written without seeing the artifact, rewrite it.
 4. **Copying a reference instead of translating it.** Port the decision logic, not brand identity.
 5. **Ignoring honesty.** Claims, AI output, recommendations, pricing, and confidence need caveats and source visibility.
@@ -312,8 +302,8 @@ Checks:
 - [ ] Artifact/context identified
 - [ ] Page/screenshot/repo evidence captured or limitations stated
 - [ ] Design Map includes exact values
-- [ ] Taste DNA includes Trigger → Decision → Reason → Evidence → Trade-off
-- [ ] Rams-inspired lens adds usefulness/honesty/reduction guidance
+- [ ] Design DNA includes Trigger → Decision → Reason → Evidence → Trade-off
+- [ ] Ramz lens adds usefulness/honesty/reduction guidance
 - [ ] JSON written and validated when requested
 - [ ] Markdown anti-slop grep passed or only allowed foil hits remain
 - [ ] Export target written if requested

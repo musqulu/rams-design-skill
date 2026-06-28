@@ -1,12 +1,12 @@
 # Export Formats
 
-Use these templates when turning a Rams review into reusable guidance for coding agents.
+Use these templates when turning a Ramz review into reusable guidance for coding agents.
 
 ## Shared content blocks
 
 Every export should include:
 
-1. **Principles block** — the ten Rams principles in concise operational form.
+1. **Principles block** — the ten principles in concise operational form.
 2. **Directives block** — 3–5 project-specific imperatives: `When X, do Y, because Z`.
 3. **Removal block** — what the agent must avoid adding.
 4. **Evidence block** — the artifact/source reviewed and the key observations behind the directives.
@@ -19,13 +19,13 @@ Keep exports short enough that agents will actually follow them.
 
 ```markdown
 ---
-title: <Product> Rams-Inspired Taste Direction
-description: Dieter Rams-inspired product and interface guardrails for <product>.
+title: <Product> Ramz Direction
+description: Ramz product and interface guardrails for <product>, inspired by Dieter Rams.
 source: <artifact/url/brief>
 updated: YYYY-MM-DD
 ---
 
-# <Product> Rams-Inspired Taste Direction
+# <Product> Ramz Direction
 
 ## Design stance
 
@@ -63,9 +63,9 @@ updated: YYYY-MM-DD
 Append this section rather than overwriting existing guidance.
 
 ```markdown
-## Rams-Inspired Taste Guardrails
+## Ramz Guardrails
 
-Use a Dieter Rams-inspired lens as a product-design gate before changing UI.
+Use a Ramz lens inspired by Dieter Rams as a product-design gate before changing UI.
 
 Directives:
 - <directive>
@@ -79,16 +79,16 @@ Do not add decorative complexity to make the product feel more designed; add onl
 
 ---
 
-## Cursor — .cursor/rules/rams-design.mdc
+## Cursor — .cursor/rules/ramz-design.mdc
 
 ```markdown
 ---
-description: "Dieter Rams-inspired product and UI design guardrails"
+description: "Ramz product and UI design guardrails inspired by Dieter Rams"
 globs: ["src/**/*.tsx", "src/**/*.css", "src/**/*.vue", "src/**/*.svelte", "app/**/*.tsx", "components/**/*.tsx"]
 alwaysApply: false
 ---
 
-# Rams-Inspired Taste Guardrails
+# Ramz Guardrails
 
 Before changing UI, apply the ten principles as checks: innovative only if useful, useful before decorative, understandable through structure, unobtrusive by default, honest about limits, long-lasting over trendy, thorough in edge states, environmentally responsible in performance/data use, and as little design as possible.
 
@@ -105,16 +105,16 @@ Avoid:
 
 ---
 
-## Windsurf — .windsurf/rules/rams-design.md
+## Windsurf — .windsurf/rules/ramz-design.md
 
 ```markdown
 ---
 trigger: model_decision
-description: "Dieter Rams design review and implementation guardrails"
+description: "Ramz design review and implementation guardrails inspired by Dieter Rams"
 ---
 
 <coding_guidelines>
-Use Rams' ten principles as a design gate. Every UI change should improve usefulness, understandability, honesty, restraint, durability, detail quality, or resource responsibility.
+Use the Ramz lens as a design gate. Every UI change should improve usefulness, understandability, honesty, restraint, durability, detail quality, or resource responsibility.
 
 Directives:
 - <directive>
@@ -134,9 +134,9 @@ Directives:
 ## GitHub Copilot — .github/copilot-instructions.md
 
 ```markdown
-## Rams-Inspired Taste Guardrails
+## Ramz Guardrails
 
-Use a Dieter Rams-inspired lens to evaluate UI/product changes. Favor usefulness, understandability, restraint, honesty, durable patterns, detailed edge states, and low resource cost.
+Use a Ramz lens inspired by Dieter Rams to evaluate UI/product changes. Favor usefulness, understandability, restraint, honesty, durable patterns, detailed edge states, and low resource cost.
 
 Project directives:
 - <directive>
@@ -151,9 +151,9 @@ Do not add decorative UI, trend effects, fake certainty, or extra controls unles
 ## Gemini / Antigravity — GEMINI.md
 
 ```markdown
-## Rams-Inspired Taste Guardrails
+## Ramz Guardrails
 
-When implementing product/UI work, apply a Dieter Rams-inspired lens. Make the product useful and understandable first; keep the interface unobtrusive; represent limits honestly; prefer durable components; handle detail states; reduce resource and attention waste; remove anything that does not clarify or enable the user's task.
+When implementing product/UI work, apply the Ramz lens. Make the product useful and understandable first; keep the interface unobtrusive; represent limits honestly; prefer durable components; handle detail states; reduce resource and attention waste; remove anything that does not clarify or enable the user's task.
 
 Directives:
 - <directive>

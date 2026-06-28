@@ -5,7 +5,7 @@ Small improvements are welcome.
 Good contributions:
 
 - tighter scorecard questions
-- better examples of Rams-style critique
+- better examples of Ramz critique
 - export templates for more agent tools
 - clearer anti-slop checks
 - case studies that connect evidence to product consequences
